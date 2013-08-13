@@ -1,2 +1,1 @@
-Wiki for the [Constretto configuration tool](Constretto).
-
+Wiki for the [Constretto configuration tool](constretto).
