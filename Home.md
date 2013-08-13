@@ -1,1 +1,2 @@
-Welcome to the constretto-core wiki!
+Wiki for the [Constretto configuration tool](Constretto).
+
