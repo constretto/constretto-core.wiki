@@ -1,10 +1,11 @@
 Constretto is as configuration management framework for Java applications.
-It allows you to “tag” configuration values, so that Constretto could
-choose the correct value at runtime.
+It allows you to “tag” configuration values, so that Constretto could choose the correct value at runtime.
 
 It also works as a bridge between different configuration formats, and currently Java property files, Ini files, Java Beans, JSON and LDAP are supported.
 
-The project was started by @kaarenilsen and some of his colleagues at [Arktekk AS](http://arktekk.no/). 
+Two main mechanisms exist for configuring Constretto:
+- [The fluent Java API](Configure-Using-The-Java-API)
+- [Spring Framwork](Configure-Using-The-Spring-Framework)
 
 Short version history:
  - [version 2.1](Constretto-2.1) was released in 2013 dropping support for Spring 2.5.X for the Constretto-Spring module (3.2.X is now required) and adding support for using LDAP for storing configuration.
