@@ -16,12 +16,12 @@ As Constretto is distributed through the Sonatype OSS Nexus repository it should
 <dependency>
     <groupId>org.constretto</groupId>
     <artifactId>constretto-api</artifactId>
-    <version>2.1.2</version>
+    <version>2.2.1</version>
 </dependency>
 <dependency>
     <groupId>org.constretto</groupId>
     <artifactId>constretto-core</artifactId>
-    <version>2.1.2</version>
+    <version>2.2.1</version>
 </dependency>
 ```
 
@@ -31,7 +31,7 @@ If you would like to use the Spring support add:
 <dependency>
     <groupId>org.constretto</groupId>
     <artifactId>constretto-spring</artifactId>
-    <version>2.1.1</version>
+    <version>2.2.1</version>
 </dependency>
 ```
 
