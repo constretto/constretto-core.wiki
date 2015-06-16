@@ -17,12 +17,12 @@ As Constretto is distributed through the Sonatype OSS Nexus repository it should
 <dependency>
     <groupId>org.constretto</groupId>
     <artifactId>constretto-api</artifactId>
-    <version>2.2.1</version>
+    <version>2.2.2</version>
 </dependency>
 <dependency>
     <groupId>org.constretto</groupId>
     <artifactId>constretto-core</artifactId>
-    <version>2.2.1</version>
+    <version>2.2.2</version>
 </dependency>
 ```
 
@@ -112,31 +112,21 @@ public class ConfigurationAnnotationsTest {
 
     @Before
     public void prepareTests() {
-        setProperty("datasources.customer.url", "jdbc://url");
-        setProperty("datasources.customer.username", "username");
-        setProperty("datasources.customer.password", "password");
-        setProperty("datasources.customer.vendor", "derby");
+        setProperty("url", "jdbc://url");
+        setProperty("username", "username");
+        setProperty("password", "password");
+        setProperty("vendor", "derby");
         setProperty("datasources.vendor", "derby");
-        setProperty("datasources.customer.version", "10");
+        setProperty("version", "10");
 
         configuration = new ConstrettoBuilder().createSystemPropertiesStore().getConfiguration();
 
     }
 
     @Test
-    public void createNewAnnotatedConfigurationObject() {
-        DataSourceConfiguration customerDataSource = configuration.at("datasources").from("customer").as(DataSourceConfiguration.class);
-        assertEquals("jdbc://url", customerDataSource.getUrl());
-        assertEquals("username", customerDataSource.getUsername());
-        assertEquals("password", customerDataSource.getPassword());
-        assertEquals("derby", customerDataSource.getVendor());
-        assertEquals(new Integer(10), customerDataSource.getVersion());
-    }
-
-    @Test
     public void applyConfigrationToAnnotatedConfigurationObject() {
         DataSourceConfiguration customerDataSource = new DataSourceConfiguration();
-        configuration.at("datasources").from("customer").on(customerDataSource);
+        configuration.on(customerDataSource);
         assertEquals("derby", customerDataSource.getVendor());
         assertEquals("username", customerDataSource.getUsername());
         assertEquals("jdbc://url", customerDataSource.getUrl());
